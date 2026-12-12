@@ -6,15 +6,15 @@ Chatbot de documentación técnica con FastAPI, PostgreSQL y pgvector. El proyec
 
 [POST /api/chat](https://pixels-outlined-picking-legendary.trycloudflare.com/api/chat) · [Swagger](https://pixels-outlined-picking-legendary.trycloudflare.com/docs)
 
-La URL corresponde a una demostración temporal publicada con Cloudflare Quick Tunnel. El backend corre en el equipo y el túnel se mantiene durante la corrección. La instancia pública tiene un rol SQL de solo lectura filtrado al corpus de ejemplo, acepta las preguntas de la lista sintética y admite una consulta en curso. Las rutas locales se pueden reproducir cuando termine el túnel.
+La URL corresponde a una demostración temporal publicada con Cloudflare Quick Tunnel. El backend corrió en el equipo durante la evaluación. Coderhouse aprobó el proyecto final y luego se cerró el túnel. La captura y el recibo HTTPS conservan la prueba. La instancia pública tiene un rol SQL de solo lectura filtrado al corpus de ejemplo, acepta las preguntas de la lista sintética y admite una consulta en curso. Las rutas locales se pueden reproducir cuando termine el túnel.
 
-## Comando curl funcional
+## Comando curl usado durante la evaluación
 
 ```sh
 curl --json '{"query":"¿Cuándo se confirma el ACK?"}'   https://pixels-outlined-picking-legendary.trycloudflare.com/api/chat
 ```
 
-Para la ejecución local con el mismo contrato, cambiá la URL a `http://127.0.0.1:18470/api/chat`. La respuesta incluye `answer` y la fuente con nombre, SHA-256, fragmento y rango de líneas. La lista pública también contiene preguntas sin evidencia para comprobar la abstención.
+Para reproducir el comando con el mismo contrato, cambiá la URL a `http://127.0.0.1:18470/api/chat`. La respuesta incluye `answer` y la fuente con nombre, SHA-256, fragmento y rango de líneas. La lista pública también contiene preguntas sin evidencia para comprobar la abstención.
 
 ## Captura y resultados
 
@@ -48,6 +48,10 @@ python verify_rag.py --url http://127.0.0.1:18470 --output evidencias/evaluacion
 ```
 
 Para replicar el modo público de prueba, aplicar [demo_reader.sql](sql/demo_reader.sql) en la instancia local. Configurar `RAG_PUBLIC_DEMO=1`, un DSN con el rol restringido de ese script y un túnel solo al puerto 18470. El rol no puede leer el ámbito privado ni crear filas. Conservá el puente solo durante la prueba.
+
+## Correcciones de las preentregas
+- [DDL académico de 1536 dimensiones](schema_vectorial.sql) con la firma solicitada, respaldado por [una prueba SQL](evidencias/schema-1536-verificado.json).
+- [Muestra de ingesta](ingestion_sample.json) con cinco fragmentos de 650 caracteres. Se usó [un manual ficticio de más de 1000 palabras](material-academico/manual-delta.md) y se cargaron 13 fragmentos de 1536 dimensiones en [PostgreSQL local](evidencias/carga-1536.json), con el [script reproducible](ingest_academic.py). El campo de respuesta de OpenRouter queda vacío y la respuesta real está identificada como Ollama local.
 
 ## Proveedores y configuración
 
