@@ -1,0 +1,22 @@
+{
+  "postgres": "local",
+  "columns": [
+    "id",
+    "content",
+    "metadata",
+    "embedding vector(1536)"
+  ],
+  "index": "CREATE INDEX ai_knowledge_base_embedding_hnsw ON public.ai_knowledge_base USING hnsw (embedding extensions.vector_cosine_ops)",
+  "test_query_threshold": 0.75,
+  "expected_matches": 1,
+  "observed": [
+    {
+      "content": "ejemplo cercano",
+      "metadata": {
+        "source": "ejemplo cercano"
+      },
+      "similarity": 1.0
+    }
+  ],
+  "fixtures": "two vectors of orthogonal directions; transaction rolled back"
+}
