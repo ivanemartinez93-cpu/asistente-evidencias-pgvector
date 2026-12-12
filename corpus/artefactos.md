@@ -1,0 +1,2 @@
+# Cadena de publicación
+La imagen del visor se fija por su digest SHA-256 para que dos instalaciones bajen el mismo artefacto. El pipeline verifica el archivo de manifiesto, comprueba la compilación y ejecuta el control de arranque. La versión candidata se conserva en el registro después de pasar las verificaciones. Los datos internos se montan en modo de solo lectura cuando el servicio se usa localmente.

@@ -1,0 +1,19 @@
+{
+  "scope": "synthetic demo",
+  "backend": "local PostgreSQL pgvector and Ollama",
+  "openrouter_remote_test": "not executed",
+  "supabase_remote_test": "not executed",
+  "curl_equivalent": "See README and evidencias/http-publico.json",
+  "postgres_test": "SELECT extversion FROM pg_extension",
+  "pgvector": "0.8.1",
+  "embeddings_input_vector_length": 768,
+  "public_https": "https://pixels-outlined-picking-legendary.trycloudflare.com",
+  "env_variables": [
+    "DATABASE_URL",
+    "MODEL_API_BASE",
+    "OPENROUTER_API_KEY",
+    "SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY"
+  ],
+  "review_note": "Supabase and OpenRouter configuration is documented. The proven endpoints and zero-paid-API stack are local providers; the API was accessed via a temporary public HTTPS route."
+}

@@ -1,0 +1,21 @@
+{
+  "base_url": "https://pixels-outlined-picking-legendary.trycloudflare.com",
+  "health": {
+    "status": "ok",
+    "pgvector": "0.8.1"
+  },
+  "http_chat": 200,
+  "response": {
+    "status": "answered",
+    "answer": "El consumidor del sistema Delta confirma el ACK despu\u00e9s de guardar la proyecci\u00f3n, nunca antes de la transacci\u00f3n.",
+    "source": {
+      "source": "eventos.md",
+      "source_hash": "d07b5f2973fb055d0aba2c0a7437726fffe91c9e8f1173483462e36728065caf",
+      "part": 1,
+      "from_line": 1,
+      "to_line": 2
+    }
+  },
+  "query_allowlist_http": 422,
+  "deployment": "temporary_cloudflare_quick_tunnel_synthetic_only"
+}

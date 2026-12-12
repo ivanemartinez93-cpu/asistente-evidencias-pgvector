@@ -1,0 +1,2 @@
+# Seguimiento de fallas
+El tablero Delta muestra tráfico, fallos HTTP y latencia p95. El identificador trace_id permite localizar la misma operación en los logs de Loki y en la traza de Tempo. Se guardan las trazas que contienen errores o que tardan al menos 500 milisegundos. Las solicitudes sanas usan una muestra del diez por ciento. Los identificadores individuales quedan fuera de las etiquetas de métricas.

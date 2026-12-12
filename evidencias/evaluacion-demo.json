@@ -1,0 +1,194 @@
+{
+  "scope": "demo",
+  "chunks": 5,
+  "files": 5,
+  "dimensions": 768,
+  "pgvector": "0.8.1",
+  "hnsw": true,
+  "http_tested": true,
+  "threshold": 0.28,
+  "lexical": {
+    "queries": 5,
+    "hit_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "ndcg_at_3": 1.0
+  },
+  "vector": {
+    "queries": 5,
+    "hit_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "ndcg_at_3": 1.0
+  },
+  "chat_checks": {
+    "supported": 5,
+    "abstained": 2
+  },
+  "cases": [
+    {
+      "question": "¿Cuándo se confirma el ACK?",
+      "expected": "eventos.md",
+      "lexical": [
+        "eventos.md",
+        "restauracion.md"
+      ],
+      "vector": [
+        "eventos.md",
+        "artefactos.md",
+        "restauracion.md"
+      ],
+      "citation_matches_expected": true,
+      "response": {
+        "status": "answered",
+        "answer": "El consumidor del sistema Delta confirma el ACK después de guardar la proyección, nunca antes de la transacción.",
+        "source": {
+          "source": "eventos.md",
+          "source_hash": "d07b5f2973fb055d0aba2c0a7437726fffe91c9e8f1173483462e36728065caf",
+          "part": 1,
+          "from_line": 1,
+          "to_line": 2
+        }
+      },
+      "elapsed_ms": 1234
+    },
+    {
+      "question": "¿Cómo encuentro la misma operación en Loki y Tempo?",
+      "expected": "telemetria.md",
+      "lexical": [
+        "telemetria.md",
+        "restauracion.md",
+        "artefactos.md"
+      ],
+      "vector": [
+        "telemetria.md",
+        "restauracion.md",
+        "eventos.md"
+      ],
+      "citation_matches_expected": true,
+      "response": {
+        "status": "answered",
+        "answer": "Se guardan las trazas que contienen errores o que tardan al menos 500 milisegundos.",
+        "source": {
+          "source": "telemetria.md",
+          "source_hash": "8b7653545d92894f8b8b76789792de15cda76b802f6827cb696a891ee647daa3",
+          "part": 1,
+          "from_line": 1,
+          "to_line": 2
+        }
+      },
+      "elapsed_ms": 1548
+    },
+    {
+      "question": "¿Qué pasa si un registro no existe en un lote?",
+      "expected": "verificaciones.md",
+      "lexical": [
+        "verificaciones.md",
+        "restauracion.md",
+        "artefactos.md"
+      ],
+      "vector": [
+        "verificaciones.md",
+        "restauracion.md",
+        "telemetria.md"
+      ],
+      "citation_matches_expected": true,
+      "response": {
+        "status": "answered",
+        "answer": "Si un dato falta devuelve missing; si se supera el tiempo devuelve timeout y se mantienen los demás resultados.",
+        "source": {
+          "source": "verificaciones.md",
+          "source_hash": "3741980fb32dae86b92d470f5f84c0903fbad8ae398cf58c366f0b61cebc0695",
+          "part": 1,
+          "from_line": 1,
+          "to_line": 2
+        }
+      },
+      "elapsed_ms": 1107
+    },
+    {
+      "question": "¿Cuál es el saldo de la cuenta bancaria?",
+      "expected": null,
+      "lexical": [],
+      "vector": [
+        "verificaciones.md",
+        "telemetria.md",
+        "restauracion.md"
+      ],
+      "citation_matches_expected": true,
+      "response": {
+        "status": "insufficient_evidence",
+        "answer": "No encontré evidencia suficiente para responder.",
+        "source": null
+      },
+      "elapsed_ms": 144
+    },
+    {
+      "question": "¿Qué se usa para reconocer una imagen idéntica al instalarla?",
+      "expected": "artefactos.md",
+      "lexical": [
+        "artefactos.md"
+      ],
+      "vector": [
+        "artefactos.md",
+        "telemetria.md",
+        "restauracion.md"
+      ],
+      "citation_matches_expected": true,
+      "response": {
+        "status": "answered",
+        "answer": "La versión candidata se conserva en el registro después de pasar las verificaciones.",
+        "source": {
+          "source": "artefactos.md",
+          "source_hash": "35cf7ff124f1a465b3db02e24fce007a18e783521dcc1bc60f2766895aea2612",
+          "part": 1,
+          "from_line": 1,
+          "to_line": 2
+        }
+      },
+      "elapsed_ms": 856
+    },
+    {
+      "question": "¿Qué hay que comprobar al retomar una operación de resultado incierto?",
+      "expected": "restauracion.md",
+      "lexical": [
+        "restauracion.md",
+        "telemetria.md",
+        "verificaciones.md"
+      ],
+      "vector": [
+        "restauracion.md",
+        "eventos.md",
+        "telemetria.md"
+      ],
+      "citation_matches_expected": true,
+      "response": {
+        "status": "answered",
+        "answer": "Una acción con resultado pendiente se comprueba en el sistema de destino antes de repetirla.",
+        "source": {
+          "source": "restauracion.md",
+          "source_hash": "9c231e27ad7bc90d67308a3764a3b8239082937053b19ffd906c88101116e0d5",
+          "part": 1,
+          "from_line": 1,
+          "to_line": 2
+        }
+      },
+      "elapsed_ms": 1054
+    },
+    {
+      "question": "¿El programa fue firmado por alguien llamado Rodrigo?",
+      "expected": null,
+      "lexical": [],
+      "vector": [
+        "artefactos.md",
+        "eventos.md",
+        "telemetria.md"
+      ],
+      "citation_matches_expected": true,
+      "response": {
+        "status": "insufficient_evidence",
+        "answer": "No encontré evidencia suficiente para responder.",
+        "source": null
+      },
+      "elapsed_ms": 143
+    }
+  ]
+}

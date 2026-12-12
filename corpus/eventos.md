@@ -1,0 +1,2 @@
+# Recuperación de eventos
+El consumidor del sistema Delta confirma el ACK después de guardar la proyección, nunca antes de la transacción. La clave event_id se valida en la tabla de eventos procesados. Al repetir un mensaje con el mismo ID no se crea una segunda fila. Una falla después de guardar y antes del ACK se recupera al reiniciar el consumidor. El corredor conserva una auditoría con el estado de la reentrega.

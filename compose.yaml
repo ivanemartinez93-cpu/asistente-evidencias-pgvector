@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_DB: rag
+      POSTGRES_USER: rag_demo
+      POSTGRES_PASSWORD: local-example-only
+    ports:
+      - "127.0.0.1:18467:5432"
+    volumes:
+      - rag-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag_demo -d rag"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+volumes:
+  rag-data:
